@@ -214,14 +214,15 @@ The feedback below does \textbf{not} affect your grade. The TA will give you the
 \prompt{I.}{Name the theorem or definition your solution relies on most. Where do you check that its hypotheses hold?}{}
 
 \begin{answer}{100pt}{1pt} % Do not change the height of this box
-    % Insert your answer here. Text should be purple.
+    The theorem our solution relies on most is the chain rule, the reason being that it is used in \textbf{(1a)}, and \textbf{(1b)} and \textbf{(1c)} rely on \textbf{(1a)}.
+    Its hypotheses are checked in \textbf{(1a)} where it is explained that $F$ and $\gamma$ are $C^1$.
 \end{answer}
 
 \bigskip
 \prompt{II.}{Which step are you least sure about? Circle it on page 3, 4, or 5.  \\(If your solution is unfinished, circle where it stops and identify what you might be missing.)}
 
 \begin{answer}{100pt}{1pt} % Do not change the height of this box
-    % Insert your answer here. Text should be purple.
+    We are least sure about the step in \textbf{(1b)} where \textbf{(1a)} is applied with $F^{-1}$ instead of $F$.
 \end{answer}
 
 \bigskip
@@ -252,11 +253,11 @@ Write a polished solution to your team's chosen question from page 1, including 
 \smallskip
 \vfill
 \begin{answer}{600pt}{0pt} % Do not change the height of this box
+    \setlength{\parskip}{1em}
+
     \textbf{(1a)}
 
     \begin{proof}
-        \setlength{\parskip}{1em}
-
         Let $v \in \R^n$ be a tangent vector of $S$ at $p$.
 
         Then there exists a $C^1$ map $\gamma : I \rightarrow \R^n$ with $0 \in I$ and $I$ open s.t. $\Img(\gamma) \subseteq S$, $\gamma(0) = p$, and $\gamma'(0) = v$.
@@ -272,17 +273,10 @@ Write a polished solution to your team's chosen question from page 1, including 
 
         Therefore by definition, $dF_p(v)$ is a tangent vector of $F(S)$ at $F(p)$.
     \end{proof}
-\end{answer}
 
-
-\pagebreak
-{\centering\footnotesize (Extra space provided for your solution. Leave blank if you don't need it.)}
-\begin{answer}{600pt}{0pt} % Do not change the height of this box
-    \textbf{(2b)}
+    \textbf{(1b)}
 
     \begin{proof}
-        \setlength{\parskip}{1em}
-
         Let $w \in \R^n$ be a tangent vector of $F(S)$ at $F(p)$.
 
         Since the definition of diffeomorphism is symmetric, $F^{-1}$ is a diffeomorphism too.
@@ -300,6 +294,13 @@ Write a polished solution to your team's chosen question from page 1, including 
 
         Therefore $dF^{-1}_{F(p)}(w) = (dF_p)^{-1}(w)$ is a tangent vector of $S$ at $p$.
     \end{proof}
+\end{answer}
+
+
+\pagebreak
+{\centering\footnotesize (Extra space provided for your solution. Leave blank if you don't need it.)}
+\begin{answer}{600pt}{0pt} % Do not change the height of this box
+    % Continue your answer here on page 4. Text should be purple.
 \end{answer}
 ~
 
