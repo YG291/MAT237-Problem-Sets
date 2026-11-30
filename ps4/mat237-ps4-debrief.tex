@@ -18,8 +18,8 @@
 \declarecommand{\subname}{Due \dueday\,\duedate\,at\,\duetime}
 
 %%% Student information
-\declarecommand{\FirstStudentName}{}
-\declarecommand{\SecondStudentName}{}
+\declarecommand{\FirstStudentName}{Sebastian Cooper-Giannotta}
+\declarecommand{\SecondStudentName}{Yueheng Guan}
 % sign the PDF after compiling
 
 %%% Custom math commands
@@ -90,7 +90,7 @@
 	\hspace{10pt}
     % Replace \choice with \CorrectChoice for your preferred selection
 	\begin{oneparcheckboxes}
-		\choice{\bfseries Q1} \qquad 
+		\CorrectChoice {\bfseries Q1} \qquad 
 	    \choice {\bfseries Q2} \qquad
 	    \choice {\bfseries Q3} \qquad
 	\end{oneparcheckboxes} 
@@ -214,14 +214,15 @@ The feedback below does \textbf{not} affect your grade. The TA will give you the
 \prompt{I.}{Name the theorem or definition your solution relies on most. Where do you check that its hypotheses hold?}{}
 
 \begin{answer}{100pt}{1pt} % Do not change the height of this box
-    % Insert your answer here. Text should be purple.
+    The theorem our solution relies on most is the chain rule, the reason being that it is used in \textbf{(1a)}, and \textbf{(1b)} and \textbf{(1c)} rely on \textbf{(1a)}.
+    Its hypotheses are checked in \textbf{(1a)} where it is explained that $F$ and $\gamma$ are $C^1$.
 \end{answer}
 
 \bigskip
 \prompt{II.}{Which step are you least sure about? Circle it on page 3, 4, or 5.  \\(If your solution is unfinished, circle where it stops and identify what you might be missing.)}
 
 \begin{answer}{100pt}{1pt} % Do not change the height of this box
-    % Insert your answer here. Text should be purple.
+    We are least sure about the step in \textbf{(1b)} where \textbf{(1a)} is applied with $F^{-1}$ instead of $F$.
 \end{answer}
 
 \bigskip
@@ -234,7 +235,7 @@ The feedback below does \textbf{not} affect your grade. The TA will give you the
 \begin{checkboxes} \sffamily
 	\choice Is the step we circled in II correct?
 	\choice Does our argument have all the main ideas?
-	\choice Did we check each theorem's hypotheses before using it?
+	\CorrectChoice Did we check each theorem's hypotheses before using it?
 	\choice Does our argument have an easy-to-read logical flow?
 	\choice Did we state everything precisely, e.g. variables, quantifiers, definitions?
 	\choice Other: \makebox[0.7\textwidth]{\hrulefill}
@@ -252,7 +253,47 @@ Write a polished solution to your team's chosen question from page 1, including 
 \smallskip
 \vfill
 \begin{answer}{600pt}{0pt} % Do not change the height of this box
-    % Insert your answer here on page 3. Text should be purple.
+    \setlength{\parskip}{1em}
+
+    \textbf{(1a)}
+
+    \begin{proof}
+        Let $v \in \R^n$ be a tangent vector of $S$ at $p$.
+
+        Then there exists a $C^1$ map $\gamma : I \rightarrow \R^n$ with $0 \in I$ and $I$ open s.t. $\Img(\gamma) \subseteq S$, $\gamma(0) = p$, and $\gamma'(0) = v$.
+
+        Let $f : I \rightarrow \R^n$ be defined by $f(t) = F(\gamma(t))$, then:
+
+        \begin{enumerate}
+            \item $f$ is $C^1$ since $f = F \circ \gamma$ and $F$ and $\gamma$ are $C^1$, as $F$ is a diffeomorphism
+            \item $\Img(f) = f(I) = F(\gamma(I)) = F(\Img(\gamma)) \subseteq F(S)$
+            \item $f(0) = F(\gamma(0)) = F(p) \in F(S)$
+            \item $f'(0) = \dfrac{d}{dt} F(\gamma(0)) = DF(\gamma(0))\gamma'(0) = DF(p)v = dF_p(v)$, as $F$ is $C^1$
+        \end{enumerate}
+
+        Therefore by definition, $dF_p(v)$ is a tangent vector of $F(S)$ at $F(p)$.
+    \end{proof}
+
+    \textbf{(1b)}
+
+    \begin{proof}
+        Let $w \in \R^n$ be a tangent vector of $F(S)$ at $F(p)$.
+
+        Since the definition of diffeomorphism is symmetric, $F^{-1}$ is a diffeomorphism too.
+
+        Hence by \textbf{(1a)}, $dF^{-1}_{F(p)}(w)$ is a tangent vector of $F^{-1}(F(S))$ at $F^{-1}(F(p))$.
+
+        By the theorem about the Jacobians of diffeomorphisms:
+        \begin{align*}
+            & DF^{-1}(F(p)) = DF(p)^{-1} \\
+            \implies \quad & DF^{-1}(F(p))x = DF(p)^{-1}x, \quad \forall x \in \R^n \\
+            \implies \quad & dF^{-1}_{F(p)}(x) = (dF_p)^{-1}(x), \quad \forall x \in \R^n
+        \end{align*}
+
+        Also $F^{-1}(F(S)) = S$ and $F^{-1}(F(p)) = p$.
+
+        Therefore $dF^{-1}_{F(p)}(w) = (dF_p)^{-1}(w)$ is a tangent vector of $S$ at $p$.
+    \end{proof}
 \end{answer}
 
 
