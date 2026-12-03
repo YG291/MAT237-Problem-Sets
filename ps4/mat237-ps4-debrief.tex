@@ -268,7 +268,7 @@ Write a polished solution to your team's chosen question from page 1, including 
             \item $f$ is $C^1$ since $f = F \circ \gamma$ and $F$ and $\gamma$ are $C^1$, as $F$ is a diffeomorphism
             \item $\Img(f) = f(I) = F(\gamma(I)) = F(\Img(\gamma)) \subseteq F(S)$
             \item $f(0) = F(\gamma(0)) = F(p) \in F(S)$
-            \item $f'(0) = \dfrac{d}{dt} F(\gamma(0)) = DF(\gamma(0))\gamma'(0) = DF(p)v = dF_p(v)$, as $F$ is $C^1$
+            \item $f'(0) = \left. \dfrac{d}{dt} F(\gamma(t)) \right|_{t=0} = DF(\gamma(0))\gamma'(0) = DF(p)v = dF_p(v)$, as $F$ is $C^1$
         \end{enumerate}
 
         Therefore by definition, $dF_p(v)$ is a tangent vector of $F(S)$ at $F(p)$.
@@ -290,7 +290,7 @@ Write a polished solution to your team's chosen question from page 1, including 
             \implies \quad & dF^{-1}_{F(p)}(x) = (dF_p)^{-1}(x), \quad \forall x \in \R^n
         \end{align*}
 
-        Also $F^{-1}(F(S)) = S$ and $F^{-1}(F(p)) = p$.
+        Also $F^{-1}(F(S)) = S$ and $F^{-1}(F(p)) = p$ since $F$ is bijective.
 
         Therefore $dF^{-1}_{F(p)}(w) = (dF_p)^{-1}(w)$ is a tangent vector of $S$ at $p$.
     \end{proof}
@@ -300,25 +300,33 @@ Write a polished solution to your team's chosen question from page 1, including 
 \pagebreak
 {\centering\footnotesize (Extra space provided for your solution. Leave blank if you don't need it.)}
 \begin{answer}{600pt}{0pt} % Do not change the height of this box
-    % Continue your answer here on page 4. Text should be purple.
-	\textbf{(1C)}
-	\begin{proof}
-	$dF_p: \mathbb{R}^n \to \mathbb{R}^n$ a linear map.\\
-	Letting $G: \mathbb{R}^n \to \mathbb{R}^n$ be the inverse of F, by theorem 5.1.11 $G$ is also a diffeomorphism.\\
-	$dG_p: \mathbb{R}^n \to \mathbb{R}^n$ also a well defined linear map.\\
-	So $dG_p \circ dF_p(h) = dG_p(DF(p)h) = DG(p)DF(p)h$, and by theorem 5.2.1 $DG(p)DF(p)=I$.\\
-	Thus $dG_p \circ dF_p(h) = id$ where $id: \mathbb{R}^n \to \mathbb{R}^n$ by $x \to x$.\\
-	By symmetric argument, $dF_p \circ dG_p = id$ so $dF_p$ is invertible.\\
+    \setlength{\parskip}{1em}
 
-	By the provided lemma, $dF_p(T_p(S))$ is a $k$ dimensional subspace of $\mathbb{R}^n$.\\
-	It remains to show that $dF_p(T_p(S)) = T_{F(p)}F(S)$.\\
+    \textbf{(1c)}
 
-	Let $x \in T_pS$, then by (a) $dF_p(x)$ a tangent vector of $F(S)$ at $F(p)$, and so $\in T_{F(p)}F(S)$.\\
-	Similarly, if $y \in T_{F(p)}F(S)$ then by (b) $dG_p(y)$ a tangent vector of $S$ at $p$, so $\in T_pS$.\\
+    \begin{proof}
+        $dF_p: \R^n \to \R^n$ is a linear map.
 
-	So both subset directions hold and $dF_p(T_pS) = T_{F(p)}F(S)$, so it is indeed a k-dim subspace of $\mathbb{R}^n$.
-	\end{proof}
+        Letting $G: \R^n \to \R^n$ be the inverse of F, by \textbf{Theorem 5.1.11} $G$ is also a diffeomorphism.
 
+        $dG_{F(p)}: \R^n \to \R^n$ is also a well defined linear map.
+
+        So $dG_{F(p)} \circ dF_p(h) = dG_{F(p)}(DF(p)h) = DG(F(p))DF(p)h$, and by \textbf{Theorem 5.2.1} $DG(F(p))DF(p)=I$.
+
+        Thus $dG_{F(p)} \circ dF_p = id$ where $id: \R^n \to \R^n$ by $x \to x$.
+
+        By symmetric argument, $dF_p \circ dG_{F(p)} = id$ so $dF_p$ is invertible.
+
+        By the provided lemma, $dF_p(T_pS)$ is a $k$ dimensional subspace of $\R^n$.
+
+        It remains to show that $dF_p(T_pS) = T_{F(p)}F(S)$.
+
+        Let $x \in T_pS$, then by \textbf{(1a)}, $dF_p(x)$ is a tangent vector of $F(S)$ at $F(p)$, and so $dF_p(x) \in T_{F(p)}F(S)$.
+
+        Similarly, if $y \in T_{F(p)}F(S)$ then by \textbf{(1b)}, $(dF_p)^{-1}(y)$ is a tangent vector of $S$ at $p$, so $(dF_p)^{-1}(y) \in T_pS$ which implies that $dF_p \circ (dF_p)^{-1}(y) = y \in dF_p(T_pS)$.
+
+        So both subset directions hold and $dF_p(T_pS) = T_{F(p)}F(S)$, so it is indeed a $k$-dimensional subspace of $\R^n$.
+    \end{proof}
 \end{answer}
 ~
 
